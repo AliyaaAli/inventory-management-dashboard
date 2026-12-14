@@ -1,0 +1,21 @@
+{# Author: Muhammad Mustafa (N01631225) | Team: Scrumventory | CPAN 359 | Sprint 2 #}
+{% extends "base.html" %}
+{% block title %}Low stock{% endblock %}
+{% block content %}
+<h1>Low stock</h1>
+<p class="muted">Products whose quantity is less than their minimum level.</p>
+<div class="card table-wrap">
+{% if products %}
+<table>
+  <thead><tr><th>Product</th><th>Category</th><th class="num">Quantity</th><th class="num">Minimum level</th><th></th></tr></thead>
+  <tbody>
+  {% for p in products %}
+    <tr><td>{{ p.name }}</td><td>{{ p.category.name }}</td><td class="num">{{ p.quantity }}</td><td class="num">{{ p.min_stock }}</td><td><span class="badge">Low</span></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No products are low on stock.</p>
+{% endif %}
+</div>
+{% endblock %}

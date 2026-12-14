@@ -1,0 +1,26 @@
+{# Author: Muhammad Mustafa (N01631225) | Team: Scrumventory | CPAN 359 | Sprint 2 #}
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>Products</h1>{% if user.is_shop_admin %}<a class="btn" href="{% url 'products:product_create' %}">Add product</a>{% endif %}</div>
+<div class="card table-wrap">
+<table>
+  <thead><tr><th>Name</th><th>Category</th><th class="num">Price</th><th class="num">Quantity</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for p in products %}
+    <tr>
+      <td>{{ p.name }}</td><td>{{ p.category.name }}</td>
+      <td class="num">{{ currency }}{{ p.price }}</td><td class="num">{{ p.quantity }}</td>
+      <td><div class="actions">
+        <a class="btn small" href="{% url 'stock:stock_in' p.pk %}">Stock In</a>
+        <a class="btn small secondary" href="{% url 'stock:stock_out' p.pk %}">Stock Out</a>
+        {% if user.is_shop_admin %}<a class="btn small secondary" href="{% url 'products:product_edit' p.pk %}">Edit</a>{% endif %}
+      </div></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">There are no products yet.{% if user.is_shop_admin %} Use "Add product" to create the first one.{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
