@@ -1,0 +1,20 @@
+{# Author: Muhammad Mustafa (N01631225) | Team: Scrumventory | CPAN 359 | Sprint 2 #}
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="card">
+  <p>Welcome, <strong>{{ user.display_name }}</strong>. You are logged in as <strong>{{ user.get_role_display }}</strong>.</p>
+  <p class="muted">Stock totals and recent activity will appear on this page in a later sprint.</p>
+</div>
+<h2>Quick links</h2>
+<div class="tiles">
+  <a class="tile" href="{% url 'products:product_list' %}"><strong>Products</strong>See what is in stock and record Stock In or Stock Out.</a>
+  <a class="tile" href="{% url 'stock:low_stock' %}"><strong>Low stock</strong>Products that are below their minimum level.</a>
+  {% if user.is_shop_admin %}
+  <a class="tile" href="{% url 'products:product_create' %}"><strong>Add a product</strong>Admin only.</a>
+  <a class="tile" href="{% url 'products:category_list' %}"><strong>Categories</strong>Admin only.</a>
+  <a class="tile" href="{% url 'accounts:staff_create' %}"><strong>Create staff account</strong>Admin only.</a>
+  {% endif %}
+</div>
+{% endblock %}

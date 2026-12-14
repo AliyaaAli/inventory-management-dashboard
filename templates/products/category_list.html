@@ -1,0 +1,27 @@
+{# Author: Yaroslav Rudskyi (N01683204) | Team: Scrumventory | CPAN 359 | Sprint 2 #}
+{% extends "base.html" %}
+{% block title %}Categories{% endblock %}
+{% block content %}
+<h1>Categories</h1>
+<div class="card">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button class="btn" type="submit">Add category</button>
+  </form>
+</div>
+<div class="card table-wrap">
+<table>
+  <thead><tr><th>Category</th><th class="num">Products</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for c in categories %}
+    <tr><td>{{ c.name }}</td><td class="num">{{ c.products.count }}</td>
+      <td><div class="actions"><a class="btn small secondary" href="{% url 'products:category_rename' c.pk %}">Rename</a>
+      <a class="btn small danger" href="{% url 'products:category_delete' c.pk %}">Delete</a></div></td></tr>
+  {% empty %}
+    <tr><td colspan="3">There are no categories yet. Add one above.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

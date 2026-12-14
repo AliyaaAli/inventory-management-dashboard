@@ -1,0 +1,36 @@
+{# Author: Muhammad Mustafa (N01631225) | Team: Scrumventory | CPAN 359 | Sprint 2 #}
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} | {{ shop_name }}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="{% url 'dashboard' %}">{{ shop_name }}</a>
+    {% if user.is_authenticated %}
+    <nav aria-label="Main">
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'products:product_list' %}">Products</a>
+      <a href="{% url 'stock:low_stock' %}">Low stock</a>
+      {% if user.is_shop_admin %}
+      <a href="{% url 'products:category_list' %}">Categories</a>
+      <a href="{% url 'accounts:staff_list' %}">Staff accounts</a>
+      {% endif %}
+    </nav>
+    <div class="user">
+      <span>{{ user.display_name }} <span class="role">{{ user.get_role_display }}</span></span>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn small light" type="submit">Log out</button></form>
+    </div>
+    {% endif %}
+  </div>
+</header>
+<main>
+  {% if messages %}<ul class="messages" role="status">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

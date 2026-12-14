@@ -1,0 +1,10 @@
+{# Author: Aliya Ali (N01691766) | Team: Scrumventory | CPAN 359 | Sprint 2 #}
+{% extends "base.html" %}
+{% block title %}Access denied{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Access denied</h1>
+  <p>You do not have permission to open this page. It is only for the shop Admin.</p>
+  <a class="btn" href="{% url 'dashboard' %}">Back to the dashboard</a>
+</div>
+{% endblock %}

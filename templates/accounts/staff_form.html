@@ -1,0 +1,14 @@
+{# Author: Aliya Ali (N01691766) | Team: Scrumventory | CPAN 359 | Sprint 2 #}
+{% extends "base.html" %}
+{% block title %}Create staff account{% endblock %}
+{% block content %}
+<h1>Create staff account</h1>
+<div class="card">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button class="btn" type="submit">Create account</button>
+    <a class="btn secondary" href="{% url 'accounts:staff_list' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

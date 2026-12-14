@@ -1,0 +1,14 @@
+{# Author: Yaroslav Rudskyi (N01683204) | Team: Scrumventory | CPAN 359 | Sprint 2 #}
+{% extends "base.html" %}
+{% block title %}Rename category{% endblock %}
+{% block content %}
+<h1>Rename category</h1>
+<div class="card">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button class="btn" type="submit">Save</button>
+    <a class="btn secondary" href="{% url 'products:category_list' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}
