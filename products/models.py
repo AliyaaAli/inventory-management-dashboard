@@ -1,5 +1,5 @@
 # Author: Yaroslav Rudskyi (N01683204)
-# Team: Scrumventory | CPAN 359 | Sprint 2
+# Team: Scrumventory | CPAN 359 | Sprint 3
 from decimal import Decimal
 
 from django.core.validators import MinValueValidator
@@ -22,6 +22,14 @@ class ProductQuerySet(models.QuerySet):
     def active(self):
         return self.filter(is_active=True)
 
+    def search(self, text):
+        """US-13: products whose name contains the text (any capital letters)."""
+        return self.filter(name__icontains=text) if text else self
+
+    def in_category(self, category):
+        """US-14: products in one category (all products if no category is chosen)."""
+        return self.filter(category=category) if category else self
+
     def low_stock(self):
         """Low stock = quantity is less than the minimum level (US-20)."""
         return self.active().filter(quantity__lt=F("min_stock"))
@@ -35,7 +43,9 @@ class Product(models.Model):
     )
     quantity = models.PositiveIntegerField(default=0)
     min_stock = models.PositiveIntegerField("minimum level", default=0)
-    is_active = models.BooleanField(default=True)  # used by Delete product (US-12, Sprint 3)
+    is_active = models.BooleanField(
+        default=True
+    )  # False = deleted (US-12); the row stays so history is kept
 
     objects = ProductQuerySet.as_manager()
 

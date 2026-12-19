@@ -1,0 +1,22 @@
+{# Author: Kaushalya Satharasinghe (N01718508) | Team: Scrumventory | CPAN 359 | Sprint 3 #}
+{% extends "base.html" %}
+{% block title %}History of {{ product.name }}{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>Stock history: {{ product.name }}</h1><a class="btn secondary" href="{% url 'products:product_detail' product.pk %}">Back to product</a></div>
+<p class="muted">Every change to this product's quantity, newest first. In stock now: <strong>{{ product.quantity }}</strong>.</p>
+<div class="card table-wrap">
+{% if movements %}
+<table>
+  <thead><tr><th>Date</th><th>User</th><th>Type</th><th class="num">Amount</th><th class="num">Quantity after</th></tr></thead>
+  <tbody>
+  {% for m in movements %}
+    <tr><td>{{ m.created_at|date:"Y-m-d H:i" }}</td><td>{{ m.user.display_name }}</td><td>{{ m.get_movement_type_display }}</td><td class="num">{{ m.amount }}</td><td class="num">{{ m.quantity_after }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% include "partials/pagination.html" %}
+{% else %}
+<p>There are no history entries for this product yet.</p>
+{% endif %}
+</div>
+{% endblock %}

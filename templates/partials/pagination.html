@@ -1,0 +1,2 @@
+{# Author: Muhammad Mustafa (N01631225) | Team: Scrumventory | CPAN 359 | Sprint 3 #}
+{% if page_obj %}{% with page=page_obj %}{% include "partials/pager_links.html" %}{% endwith %}{% else %}{% include "partials/pager_links.html" %}{% endif %}

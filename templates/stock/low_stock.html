@@ -1,4 +1,4 @@
-{# Author: Muhammad Mustafa (N01631225) | Team: Scrumventory | CPAN 359 | Sprint 2 #}
+{# Author: Muhammad Mustafa (N01631225) | Team: Scrumventory | CPAN 359 | Sprint 3 #}
 {% extends "base.html" %}
 {% block title %}Low stock{% endblock %}
 {% block content %}
@@ -10,7 +10,7 @@
   <thead><tr><th>Product</th><th>Category</th><th class="num">Quantity</th><th class="num">Minimum level</th><th></th></tr></thead>
   <tbody>
   {% for p in products %}
-    <tr><td>{{ p.name }}</td><td>{{ p.category.name }}</td><td class="num">{{ p.quantity }}</td><td class="num">{{ p.min_stock }}</td><td><span class="badge">Low</span></td></tr>
+    <tr><td><a href="{% url 'products:product_detail' p.pk %}">{{ p.name }}</a></td><td>{{ p.category.name }}</td><td class="num">{{ p.quantity }}</td><td class="num">{{ p.min_stock }}</td><td><span class="badge">Low</span></td></tr>
   {% endfor %}
   </tbody>
 </table>

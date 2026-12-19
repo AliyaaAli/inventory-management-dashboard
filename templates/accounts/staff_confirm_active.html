@@ -1,0 +1,17 @@
+{# Author: Aliya Ali (N01691766) | Team: Scrumventory | CPAN 359 | Sprint 3 #}
+{% extends "base.html" %}
+{% block title %}{% if make_active %}Reactivate{% else %}Deactivate{% endif %} account{% endblock %}
+{% block content %}
+<h1>{% if make_active %}Reactivate{% else %}Deactivate{% endif %} account</h1>
+<div class="card">
+  {% if make_active %}
+  <p>Reactivate <strong>{{ target.username }}</strong>? They will be able to log in again.</p>
+  {% else %}
+  <p>Deactivate <strong>{{ target.username }}</strong>? They will no longer be able to log in. Everything they did stays in the history.</p>
+  {% endif %}
+  <form method="post">{% csrf_token %}
+    <button class="btn {% if not make_active %}danger{% endif %}" type="submit">Yes, {% if make_active %}reactivate{% else %}deactivate{% endif %}</button>
+    <a class="btn secondary" href="{% url 'accounts:staff_list' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

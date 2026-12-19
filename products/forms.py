@@ -1,5 +1,5 @@
 # Author: Yaroslav Rudskyi (N01683204)
-# Team: Scrumventory | CPAN 359 | Sprint 2
+# Team: Scrumventory | CPAN 359 | Sprint 3
 from django import forms
 
 from stock.services import MAX_QUANTITY
@@ -31,6 +31,22 @@ class CategoryForm(forms.ModelForm):
         if same.exists():
             raise forms.ValidationError("A category with this name already exists.")
         return name
+
+
+class ProductFilterForm(forms.Form):
+    """US-13 (search by name) and US-14 (filter by category). Both are optional."""
+
+    q = forms.CharField(label="Search by name", max_length=120, required=False)
+    category = forms.ModelChoiceField(
+        label="Category",
+        queryset=Category.objects.all(),
+        required=False,
+        empty_label="All categories",
+        error_messages={"invalid_choice": "Choose a category from the list."},
+    )
+
+    def clean_q(self):
+        return self.cleaned_data["q"].strip()
 
 
 class ProductCreateForm(forms.ModelForm):
