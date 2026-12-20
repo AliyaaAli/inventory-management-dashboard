@@ -1,0 +1,23 @@
+{# Author: Yaroslav Rudskyi (N01683204) | Team: Scrumventory | CPAN 359 | Sprint 3 #}
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>{{ product.name }}</h1><a class="btn secondary" href="{% url 'products:product_list' %}">Back to products</a></div>
+<div class="card">
+  <dl class="details">
+    <dt>Category</dt><dd>{{ product.category.name }}</dd>
+    <dt>Price</dt><dd>{{ currency }}{{ product.price }}</dd>
+    <dt>Quantity in stock</dt><dd>{{ product.quantity }}{% if product.is_low %} <span class="badge">Low</span>{% endif %}</dd>
+    <dt>Minimum level</dt><dd>{{ product.min_stock }}</dd>
+  </dl>
+  <div class="actions">
+    <a class="btn" href="{% url 'stock:stock_in' product.pk %}">Stock In</a>
+    <a class="btn secondary" href="{% url 'stock:stock_out' product.pk %}">Stock Out</a>
+    <a class="btn secondary" href="{% url 'stock:product_history' product.pk %}">Stock history</a>
+    {% if user.is_shop_admin %}
+    <a class="btn secondary" href="{% url 'products:product_edit' product.pk %}">Edit</a>
+    <a class="btn danger" href="{% url 'products:product_delete' product.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

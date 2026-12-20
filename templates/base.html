@@ -1,4 +1,4 @@
-{# Author: Muhammad Mustafa (N01631225) | Team: Scrumventory | CPAN 359 | Sprint 2 #}
+{# Author: Muhammad Mustafa (N01631225) | Team: Scrumventory | CPAN 359 | Sprint 3 #}
 {% load static %}<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,11 +18,13 @@
       <a href="{% url 'stock:low_stock' %}">Low stock</a>
       {% if user.is_shop_admin %}
       <a href="{% url 'products:category_list' %}">Categories</a>
+      <a href="{% url 'stock:report' %}">Report</a>
       <a href="{% url 'accounts:staff_list' %}">Staff accounts</a>
       {% endif %}
     </nav>
     <div class="user">
       <span>{{ user.display_name }} <span class="role">{{ user.get_role_display }}</span></span>
+      <a class="plain-link" href="{% url 'accounts:password_change' %}">Change password</a>
       <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn small light" type="submit">Log out</button></form>
     </div>
     {% endif %}

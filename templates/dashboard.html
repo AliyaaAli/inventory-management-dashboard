@@ -1,20 +1,49 @@
-{# Author: Muhammad Mustafa (N01631225) | Team: Scrumventory | CPAN 359 | Sprint 2 #}
+{# Author: Muhammad Mustafa (N01631225) | Team: Scrumventory | CPAN 359 | Sprint 3 #}
 {% extends "base.html" %}
 {% block title %}Dashboard{% endblock %}
 {% block content %}
 <h1>Dashboard</h1>
-<div class="card">
-  <p>Welcome, <strong>{{ user.display_name }}</strong>. You are logged in as <strong>{{ user.get_role_display }}</strong>.</p>
-  <p class="muted">Stock totals and recent activity will appear on this page in a later sprint.</p>
+<p class="muted">Welcome, <strong>{{ user.display_name }}</strong>. You are logged in as <strong>{{ user.get_role_display }}</strong>.</p>
+<div class="stats">
+  <div class="card stat"><span class="label">Products</span><span class="value">{{ product_count }}</span></div>
+  <div class="card stat"><span class="label">Total stock value</span><span class="value">{{ currency }}{{ stock_value|floatformat:"2g" }}</span></div>
+  <div class="card stat"><span class="label">Low-stock products</span><span class="value">{{ low_count }}</span></div>
+</div>
+<div class="columns">
+  <section class="card" aria-labelledby="low-title">
+    <h2 id="low-title">Low stock</h2>
+    {% if low_products %}
+    <ul class="plain">
+      {% for p in low_products %}
+      <li><a href="{% url 'products:product_detail' p.pk %}">{{ p.name }}</a> <span class="badge">Low</span> <span class="muted">{{ p.quantity }} left (minimum {{ p.min_stock }})</span></li>
+      {% endfor %}
+    </ul>
+    {% if low_count > low_products|length %}<p><a href="{% url 'stock:low_stock' %}">See all {{ low_count }} low-stock products</a></p>{% endif %}
+    {% else %}
+    <p>Nothing is low on stock.</p>
+    {% endif %}
+  </section>
+  <section class="card" aria-labelledby="recent-title">
+    <h2 id="recent-title">Recent activity</h2>
+    {% if recent %}
+    <ul class="plain">
+      {% for m in recent %}
+      <li>{{ m.get_movement_type_display }} <strong>{{ m.amount }}</strong> &times; {{ m.product.name }} <span class="muted">by {{ m.user.display_name }}, {{ m.created_at|date:"M j, H:i" }}</span></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No stock changes have been recorded yet.</p>
+    {% endif %}
+  </section>
 </div>
 <h2>Quick links</h2>
 <div class="tiles">
-  <a class="tile" href="{% url 'products:product_list' %}"><strong>Products</strong>See what is in stock and record Stock In or Stock Out.</a>
+  <a class="tile" href="{% url 'products:product_list' %}"><strong>Products</strong>Search, see what is in stock and record Stock In or Stock Out.</a>
   <a class="tile" href="{% url 'stock:low_stock' %}"><strong>Low stock</strong>Products that are below their minimum level.</a>
   {% if user.is_shop_admin %}
   <a class="tile" href="{% url 'products:product_create' %}"><strong>Add a product</strong>Admin only.</a>
-  <a class="tile" href="{% url 'products:category_list' %}"><strong>Categories</strong>Admin only.</a>
-  <a class="tile" href="{% url 'accounts:staff_create' %}"><strong>Create staff account</strong>Admin only.</a>
+  <a class="tile" href="{% url 'stock:report' %}"><strong>Movement report</strong>Admin only. Filter and export to CSV.</a>
+  <a class="tile" href="{% url 'accounts:staff_list' %}"><strong>Staff accounts</strong>Admin only. Create, edit, deactivate.</a>
   {% endif %}
 </div>
 {% endblock %}

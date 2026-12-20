@@ -1,0 +1,13 @@
+{# Author: Yaroslav Rudskyi (N01683204) | Team: Scrumventory | CPAN 359 | Sprint 3 #}
+{% extends "base.html" %}
+{% block title %}Delete product{% endblock %}
+{% block content %}
+<h1>Delete product</h1>
+<div class="card">
+  <p>Delete <strong>{{ product.name }}</strong> ({{ product.quantity }} in stock)? It will disappear from the product list, Stock In/Out and the low-stock list. Its stock history is kept, so reports stay correct.</p>
+  <form method="post">{% csrf_token %}
+    <button class="btn danger" type="submit">Yes, delete</button>
+    <a class="btn secondary" href="{% url 'products:product_detail' product.pk %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

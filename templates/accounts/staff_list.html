@@ -1,14 +1,22 @@
-{# Author: Aliya Ali (N01691766) | Team: Scrumventory | CPAN 359 | Sprint 2 #}
+{# Author: Aliya Ali (N01691766) | Team: Scrumventory | CPAN 359 | Sprint 3 #}
 {% extends "base.html" %}
 {% block title %}Staff accounts{% endblock %}
 {% block content %}
 <div class="toolbar"><h1>Staff accounts</h1><a class="btn" href="{% url 'accounts:staff_create' %}">Create staff account</a></div>
 <div class="card table-wrap">
 <table>
-  <thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+  <thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
   <tbody>
   {% for u in users %}
-    <tr><td>{{ u.username }}</td><td>{{ u.get_full_name|default:"-" }}</td><td>{{ u.get_role_display }}</td><td>{% if u.is_active %}Active{% else %}Deactivated{% endif %}</td></tr>
+    <tr>
+      <td>{{ u.username }}</td><td>{{ u.get_full_name|default:"-" }}</td><td>{{ u.get_role_display }}</td>
+      <td>{% if u.is_active %}Active{% else %}<span class="badge">Deactivated</span>{% endif %}</td>
+      <td>{% if not u.is_shop_admin %}<div class="actions">
+        <a class="btn small secondary" href="{% url 'accounts:staff_edit' u.pk %}">Edit</a>
+        {% if u.is_active %}<a class="btn small danger" href="{% url 'accounts:staff_deactivate' u.pk %}">Deactivate</a>
+        {% else %}<a class="btn small" href="{% url 'accounts:staff_reactivate' u.pk %}">Reactivate</a>{% endif %}
+      </div>{% else %}<span class="muted">-</span>{% endif %}</td>
+    </tr>
   {% endfor %}
   </tbody>
 </table>

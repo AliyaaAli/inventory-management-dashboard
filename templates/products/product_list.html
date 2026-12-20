@@ -1,15 +1,30 @@
-{# Author: Muhammad Mustafa (N01631225) | Team: Scrumventory | CPAN 359 | Sprint 2 #}
+{# Author: Yaroslav Rudskyi (N01683204) | Team: Scrumventory | CPAN 359 | Sprint 3 #}
 {% extends "base.html" %}
 {% block title %}Products{% endblock %}
 {% block content %}
 <div class="toolbar"><h1>Products</h1>{% if user.is_shop_admin %}<a class="btn" href="{% url 'products:product_create' %}">Add product</a>{% endif %}</div>
+<form class="card filters" method="get" role="search" aria-label="Search and filter products">
+  <div class="field">
+    <label for="{{ filter_form.q.id_for_label }}">{{ filter_form.q.label }}</label>
+    {{ filter_form.q }}{{ filter_form.q.errors }}
+  </div>
+  <div class="field">
+    <label for="{{ filter_form.category.id_for_label }}">{{ filter_form.category.label }}</label>
+    {{ filter_form.category }}{{ filter_form.category.errors }}
+  </div>
+  <div class="field actions">
+    <button class="btn" type="submit">Search</button>
+    {% if is_filtered %}<a class="btn secondary" href="{% url 'products:product_list' %}">Clear</a>{% endif %}
+  </div>
+</form>
 <div class="card table-wrap">
 <table>
   <thead><tr><th>Name</th><th>Category</th><th class="num">Price</th><th class="num">Quantity</th><th>Actions</th></tr></thead>
   <tbody>
   {% for p in products %}
-    <tr>
-      <td>{{ p.name }}</td><td>{{ p.category.name }}</td>
+    <tr{% if p.is_low %} class="low"{% endif %}>
+      <td><a href="{% url 'products:product_detail' p.pk %}">{{ p.name }}</a>{% if p.is_low %} <span class="badge">Low</span>{% endif %}</td>
+      <td>{{ p.category.name }}</td>
       <td class="num">{{ currency }}{{ p.price }}</td><td class="num">{{ p.quantity }}</td>
       <td><div class="actions">
         <a class="btn small" href="{% url 'stock:stock_in' p.pk %}">Stock In</a>
@@ -18,7 +33,7 @@
       </div></td>
     </tr>
   {% empty %}
-    <tr><td colspan="5">There are no products yet.{% if user.is_shop_admin %} Use "Add product" to create the first one.{% endif %}</td></tr>
+    <tr><td colspan="5">{% if is_filtered %}No products match your search. Try other words or choose "All categories".{% else %}There are no products yet.{% if user.is_shop_admin %} Use "Add product" to create the first one.{% endif %}{% endif %}</td></tr>
   {% endfor %}
   </tbody>
 </table>
